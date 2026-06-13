@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Intan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: min-height 100vh;
+            background: linear-gradient(to bottom, #ffe3ec, #ffb3c6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Kelopak Bunga Berguguran (Animasi) */
+        .petal {
+            position: absolute;
+            background: #ff85a2;
+            border-radius: 150% 0 150% 0;
+            animation: float 8s infinite linear;
+            opacity: 0.7;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Welcome Screen */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff0f5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: 1s ease-in-out;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .flower-icon {
+            font-size: 50px;
+            animation: pulse 2s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        #welcome-screen h1 {
+            color: #ff477e;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        #welcome-screen p {
+            color: #ff7096;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .btn-open {
+            padding: 12px 30px;
+            background: #ff477e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-open:hover {
+            background: #ff0a54;
+            transform: translateY(-3px);
+        }
+
+        /* Main Content */
+        .main-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 2;
+            border: 2px solid #ffccd5;
+            margin: 20px;
+        }
+
+        .main-card h2 {
+            color: #ff477e;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .flower-divider {
+            color: #ff7096;
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+
+        .quotes {
+            color: #4a4a4a;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .love-footer {
+            color: #ff477e;
+            font-weight: bold;
+            margin-top: 25px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animasi Kelopak Bunga -->
+    <div id="petals-container"></div>
+
+    <!-- Halaman Welcome -->
+    <div id="welcome-screen">
+        <div class="flower-icon">🌸✨🌸</div>
+        <h1>Halo, Intan Mawaridatus Shofia</h1>
+        <p>Ada sebuah pesan kecil yang tumbuh di taman hatiku, khusus untukmu...</p>
+        <button class="btn-open" onclick="bukaSurat()">Buka Pesan 💌</button>
+    </div>
+
+    <!-- Konten Utama Bucin -->
+    <div class="main-card">
+        <h2>Untukmu, Intan-ku 🌹</h2>
+        <div class="flower-divider">✿ 🌷 ✿ 🌷 ✿</div>
+        
+        <div class="quotes">
+            "Seperti namamu, "Mawaridatus", kamu adalah hamparan mawar yang paling indah di hidupku. Kehadiranmu membawa keharuman, dan senyummu adalah musim semi yang tidak pernah berakhir."
+        </div>
+
+        <div class="quotes" style="font-style: italic; color: #ff5c8a;">
+            "Jika mencintaimu adalah sebuah bunga, maka aku telah memiliki sebuah taman abadi yang tidak akan pernah layu oleh waktu."
+        </div>
+
+        <div class="quotes">
+            Terima kasih sudah menjadi bagian terindah dalam hariku. Tetaplah bersinar dan mekar dengan cantik, ya?
+        </div>
+
+        <div class="flower-divider">✿ 🌷 ✿ 🌷 ✿</div>
+        <div class="love-footer">With Love, Always For You ❤️</div>
+    </div>
+
+    <script>
+        // Fungsi untuk menghilangkan welcome screen
+        function bukaSurat() {
+            const welcome = document.getElementById('welcome-screen');
+            welcome.style.opacity = '0';
+            setTimeout(() => {
+                welcome.style.display = 'none';
+            }, 1000);
+            
+            // Memulai efek kelopak bunga setelah dibuka
+            createPetals();
+        }
+
+        // Fungsi membuat kelopak bunga berguguran otomatis
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                // Mengatur posisi acak dan ukuran acak kelopak bunga
+                petal.style.left = Math.random() * 100 + 'vw';
+                const size = Math.random() * 15 + 10 + 'px';
+                petal.style.width = size;
+                petal.style.height = size;
+                petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+                
+                container.appendChild(petal);
+
+                // Hapus kelopak setelah animasi selesai agar tidak berat
+                setTimeout(() => {
+                    petal.remove();
+                }, 8000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
